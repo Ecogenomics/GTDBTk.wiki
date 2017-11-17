@@ -28,6 +28,9 @@ and
 * Creation of the MASH database:
 gtdb genomes pull --batchfile list_selected_genomes.txt --genomic --output reference_genomes
 
+* Creation of Pplacer package:  
+taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
+
 
 
 
