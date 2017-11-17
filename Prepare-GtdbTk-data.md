@@ -6,13 +6,13 @@ We are only keeping the NCBI genomes from this Fasta file:
 `grep ">" ncbi_genomes_concatenated.faa > list_genomes.txt`  
 `gtdb -t 20 tree create --genome_batchfile list_genomes.txt --marker_set_ids 1 --guaranteed_batchfile list_genomes.txt --no_tree --min_perc_taxa -1 --min_rep_perc_aa -1 --min_perc_aa -1 --output bac120_notrim/ --consensus -1`
 * Once we have the new gtdb msa without any trimming we can start trimming it  
-python GtdbTK/scripts/trim_msa.py --msa bac120_notrim/gtdb_concatenated.faa --marker_list bac120_trimmed/gtdb_markers_info.tsv --taxonomy_file gtdb_taxonomy_20171102.tsv --metadata_file gtdb_metadata_20171102.tsv  --output processed --mask bac120_trimmed/gtdb_mask.txt
+`python GtdbTK/scripts/trim_msa.py --msa bac120_notrim/gtdb_concatenated.faa --marker_list bac120_trimmed/gtdb_markers_info.tsv --taxonomy_file gtdb_taxonomy_20171102.tsv --metadata_file gtdb_metadata_20171102.tsv  --output processed --mask bac120_trimmed/gtdb_mask.txt`
 * We trim the tree to only keep NCBI genomes  
-genetreetk prune --tree ../bac120_uba_revised_20170607/gtdb_phylogeny.wag_gamma.tree -t list_genomes.txt --output pruned_tree.tree
+`genetreetk prune --tree ../bac120_uba_revised_20170607/gtdb_phylogeny.wag_gamma.tree -t list_genomes.txt --output pruned_tree.tree`
 * We fit the new pruned tree to the trimmed MSA file  
-FastTreeMP -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree
+`FastTreeMP -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree`
 * We decorate the pruned tree with phylorank  
-phylorank decorate pruned_tree.tree gtdb_taxonomy_20171108.tsv decorated_pruned.tree
+`phylorank decorate pruned_tree.tree gtdb_taxonomy_20171108.tsv decorated_pruned.tree`
 * We calculate the dictionary of RED value used for GtdbTk  
 phylorank outliers decorated_pruned.tree ../gtdb_taxonomy_20171108.tsv outliers_2min_children  
 phylorank outliers decorated_pruned.tree ../gtdb_taxonomy_20171108.tsv outliers_0min_children --min_children 0  
