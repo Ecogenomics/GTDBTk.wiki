@@ -16,21 +16,13 @@ We are only keeping the NCBI genomes from the trimmed MSA file :
 * We fit the new pruned tree to the trimmed MSA file  
 `FastTreeMP -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree`
 * We decorate the pruned tree with phylorank  
-`phylorank decorate pruned_tree.tree gtdb_taxonomy_20171108.tsv decorated_pruned.tree`
+`phylorank decorate fitted_tree.tree gtdb_taxonomy_20171108.tsv deco_fitted.tree`
 * We calculate the dictionary of RED value used for GtdbTk  
-phylorank outliers decorated_pruned.tree ../gtdb_taxonomy_20171108.tsv outliers_2min_children  
-phylorank outliers decorated_pruned.tree ../gtdb_taxonomy_20171108.tsv outliers_0min_children --min_children 0  
-The 2 commands gives 2 dictionary that we combine:
-**{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798}**  
-and  
-{"phylum":0.316609696508,"class":0.459257400432,"order":0.641399086106,"family":0.775376386584,**"genus":0.936705904511**}  
-=  
-{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.936705904511}
+phylorank outliers deco_fitted.tree ../gtdb_taxonomy_20171108.tsv outliers_2min_children  
+**{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.9300000}**  
+* Remove spaces from deco_fitted.tree
 
-* Creation of the MASH database:
-gtdb genomes pull --batchfile list_selected_genomes.txt --genomic --output reference_genomes
-mash sketch -s 5000 -o reference *.fna -p 30 -k 16
-Warning: the mash command needs to be run in the same folder as the genomes ( otherwise the path to the genomes will be stores and Gtdbtk will crash...)
+
 
 * Creation of Pplacer package:  
 taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
