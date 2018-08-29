@@ -1,3 +1,3 @@
-Welcome to the GtdbTk wiki!
+Welcome to the GTDB-Tk wiki!
 
 * [[Prepare GTDB Tk data]]
