@@ -1,3 +1,3 @@
 Welcome to the GtdbTk wiki!
 
-* [[Prepare GtdbTk data]]
+* [[Prepare GTDB Tk data]]
