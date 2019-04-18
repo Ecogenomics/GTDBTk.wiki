@@ -9,6 +9,6 @@ Pypi
 * twine upload dist/gtdtk-version
 
 ### Prepare Package to publish
-Run 
-`python GTDBTk/scripts/verify_official_package.py --package_directory ~/release<n>/ --output_file gtdbtk.r<n>_V<m>_data.tar.gz`
+Run     
+`python GTDBTk/scripts/verify_official_package.py --package_directory ~/release<n>/ --output_file gtdbtk.r<n>_V<m>_data.tar.gz`    
 The script will check all files and generate a targz file at the end of the process
