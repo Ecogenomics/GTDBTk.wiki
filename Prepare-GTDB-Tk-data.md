@@ -11,7 +11,7 @@
 * Rrim the tree to only keep NCBI genomes  
 `genetreetk prune --tree gtdb.reviewed.stripped.bootstrap.tree -t trimmed_list_genomes.txt --output pruned_tree.tree`
 * Fit the new pruned tree to the trimmed MSA file  
-`FastTreeMP -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree`
+`FastTreeMP -wag -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree`
 * Root the tree    
 `genometreetk outgroup fitted_tree.tree ~/gtdbtk/release83/bac120_20171116/gtdb_taxonomy_20180328.tsv p__UAP2 rooted_fitted.tree`
 * Decorate the pruned tree with phylorank  
