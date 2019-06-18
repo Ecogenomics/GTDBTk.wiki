@@ -1,33 +1,56 @@
-### Prepare MSA
-* Get the genome ids from the gtdbtk_concatenated.faa and rerun a tree with those genomes but without any trimming:  
-`grep ">" gtdb_concatenated.faa > list_genomes.txt`  
-`gtdb -t 20 tree create --genome_batchfile list_genomes.txt --marker_set_ids 1 --guaranteed_batchfile list_genomes.txt --no_tree --no_trim --output bac120_notrim `
-* Start trimming the new untrimmed MSA  
-`python GtdbTK/scripts/trim_msa.py --msa bac120_notrim/gtdb_concatenated.faa --marker_list bac120_trimmed/gtdb_markers_info.tsv --taxonomy_file gtdb_taxonomy_20171102.tsv --metadata_file gtdb_metadata_20171102.tsv  --output processed --mask bac120_trimmed/gtdb_mask.txt`  
-* Select the sublist of genome remaining after trimming:  
-`grep ">" processed/trimmed_sequences.faa > processed/trimmed_list_genomes.txt`
-* Remove the taxonomy from the boostrapped tree  
-` genometreetk strip gtdb.reviewed.decorated.bootstrap.tree gtdb.reviewed.stripped.bootstrap.tree`
-* Rrim the tree to only keep NCBI genomes  
-`genetreetk prune --tree gtdb.reviewed.stripped.bootstrap.tree -t trimmed_list_genomes.txt --output pruned_tree.tree`
-* Fit the new pruned tree to the trimmed MSA file  
-`FastTreeMP -wag -nome -mllen -intree pruned_tree.tree -log log_fitting.log < trimmed_sequences.fa > fitted_tree.tree`
-* Root the tree    
-`genometreetk outgroup fitted_tree.tree ~/gtdbtk/release83/bac120_20171116/gtdb_taxonomy_20180328.tsv p__UAP2 rooted_fitted.tree`
-* Decorate the pruned tree with phylorank  
-`phylorank decorate rooted_fitted.tree gtdb_taxonomy_20171108.tsv deco_fitted.tree`
+# Prepare FastANI database
+* Get all genomes used to generate Archaeal and Bacterial tree:    
+> cat raw/gtdb_bac_taxonomy.tsv |awk '{print $1}' > raw_genomes.lst    
+> cat raw/gtdb_arc_taxonomy.tsv |awk '{print $1}' >> raw_genomes.lst
+* Pull the fna files of those genomes in a folder:    
+> gtdb genomes pull --batchfile raw_genomes.lst --genomic --output fastani/     
+* GTDB user genome IDs are replaced with a NCBI genome accession where available and a UBA ID otherwise.  
+> python GtdbTK/scripts/rename_UBAs/renameUBAs.py convert_fastani_genomes --input preprocessed/fastani/ --output postprocessed/    
+* Archive all genomes in the postprocessed/fastani folder:    
+> gzip *.fna    
+
+# Prepare untrimmed MSA
+GTDB-Tk also need to untrimmed version of each MSA:
+> gtdb tree create --no_trim --no_tree --genome_batchfile raw_bacterial.lst --guaranteed_batchfile raw_bacterial.lst --output . --marker_set_ids 1    
+>gtdb tree create --no_trim --no_tree --genome_batchfile raw_archaeal.lst --guaranteed_batchfile raw_archaeal.lst --output . --marker_set_ids 2
+* GTDB user genome IDs are replaced with a NCBI genome accession where available and a UBA ID otherwise.  
+>gtdb_release_tk msa_files bac120/gtdb_concatenated.faa ar122/gtdb_concatenated.faa gtdb_r89_metadata_20190612.tsv user_gid_table.tsv 89 postprocessed/`
+* Copy new msa files to GTDB-Tk package
+> cp postprocessed/bac120_msa_r89.faa gtdbtk_package/msa/gtdb_r89_bac120.faa    
+> cp postprocessed/ar122_msa_r89.faa gtdbtk_package/msa/gtdb_r89_ar122.faa
+
+# Create Metadata document
+* Get the 2 dictionaries from outliers command and paste them in the metadata.txt file
+* Edit version variable
+
+# Create pplacer Package:
+Pplacer package are created by using the official tree and the official trimmed msa.
+* First step is to strip the taxonomy from the decorated tree:   
+> genometreetk strip bac120_r89.tree bac120_r89_strippped.tree     
+> genometreetk strip ar122_r89.tree ar122_r89_strippped.tree    
+* Use Fasttree to generate a fitting log
+> FastTreeMP -wag -nome -mllen -intree bac120_r89_strippped.tree -log fitting_stats.log < bac120_msa_r89.faa > bac120_r89_fitted.tree    
+> FastTreeMP -wag -nome -mllen -intree ar122_r89_strippped.tree -log fitting_stats.log < ar122_msa_r89.faa > ar122_r89_fitted.tree    
+* Redecorate the tree
+> phylorank decorate bac120_r89_fitted.tree bac120_taxonomy_r89.tsv bac120_r89_pplacer.tree    
+> phylorank decorate ar122_r89_fitted.tree ar122_taxonomy_r89.tsv ar122_r89_pplacer.tree    
 * Calculate the dictionary of RED value used for GtdbTk  
-`phylorank outliers deco_fitted.tree ../gtdb_taxonomy_20171108.tsv outliers_2min_children` 
-**{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.9300000}**  
+> phylorank outliers bac120_r89_pplacer.tree bac120_taxonomy_r89.tsv bac120_outliers_children    
+> phylorank outliers bac120_r89_pplacer.tree bac120_taxonomy_r89.tsv ar122_outliers_children
+**{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.9300000}**
+* Unroot the tree
+> python GtdbTK/scripts/rename_UBAs/renameUBAs.py unroot_tree bac120_r89_pplacer.tree pplacer/bac120_r89_unroot.pplacer.tree    
+> python GtdbTK/scripts/rename_UBAs/renameUBAs.py unroot_tree ar122_r89_pplacer.tree pplacer/ar122_r89_unroot.pplacer.tree    
+* Remove spaces from unroot.pplacer.tree    
+* Generate pkg folder:    
+> taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
+* Copy the pplacer package in GTDB-Tk data folder
 
-* Remove spaces from deco_fitted.tree
-
-* Create of Pplacer package:  
-taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
+# Prepare gtdb_radii file
+> cat website_data/sp_clusters_r89.tsv | awk {'printf ("%s\t%s\t%s\n", $2, $1, $5)'} > gtdb_radii.tsv
 
 * Convert all necessary file for GTDB-Tk with arb_generating.py script
 
-
-
-
-
+## Misc commands
+rename versions 
+find . -type l -name 'ar*' -exec rename 's/86/86.1/' {} \;
