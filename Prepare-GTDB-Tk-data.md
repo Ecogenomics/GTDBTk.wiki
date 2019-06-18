@@ -7,7 +7,7 @@
 * GTDB user genome IDs are replaced with a NCBI genome accession where available and a UBA ID otherwise.  
 > python GtdbTK/scripts/rename_UBAs/renameUBAs.py convert_fastani_genomes --input preprocessed/fastani/ --output postprocessed/    
 * Archive all genomes in the postprocessed/fastani folder:    
-> gzip *.fna    
+> pgzip *.fna    
 
 # Prepare untrimmed MSA
 GTDB-Tk also need to untrimmed version of each MSA:
@@ -39,8 +39,8 @@ Pplacer package are created by using the official tree and the official trimmed 
 > phylorank outliers bac120_r89_pplacer.tree bac120_taxonomy_r89.tsv ar122_outliers_children
 **{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.9300000}**
 * Unroot the tree
-> python GtdbTK/scripts/rename_UBAs/renameUBAs.py unroot_tree bac120_r89_pplacer.tree pplacer/bac120_r89_unroot.pplacer.tree    
-> python GtdbTK/scripts/rename_UBAs/renameUBAs.py unroot_tree ar122_r89_pplacer.tree pplacer/ar122_r89_unroot.pplacer.tree    
+> python GtdbTK/scripts/rename_UBAs/prepare_gtdbtk_package.py unroot_tree bac120_r89_pplacer.tree pplacer/bac120_r89_unroot.pplacer.tree    
+> python GtdbTK/scripts/rename_UBAs/prepare_gtdbtk_package.py unroot_tree ar122_r89_pplacer.tree pplacer/ar122_r89_unroot.pplacer.tree    
 * Remove spaces from unroot.pplacer.tree    
 * Generate pkg folder:    
 > taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
