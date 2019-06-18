@@ -49,8 +49,8 @@ Pplacer package are created by using the official tree and the official trimmed 
 # Prepare gtdb_radii file
 > cat website_data/sp_clusters_r89.tsv | awk {'printf ("%s\t%s\t%s\n", $2, $1, $5)'} > gtdb_radii.tsv
 
-* Convert all necessary file for GTDB-Tk with arb_generating.py script
 
 ## Misc commands
 rename versions 
 find . -type l -name 'ar*' -exec rename 's/86/86.1/' {} \;
+
