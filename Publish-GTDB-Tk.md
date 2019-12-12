@@ -7,6 +7,7 @@ Do not forget to:
 Pypi
 * python setup.py sdist
 * twine upload dist/gtdtk-version
+* test with `pip install gtdbtk-version.tar.gz` in a new environment
 
 ### Prepare Package to publish
 Run     
