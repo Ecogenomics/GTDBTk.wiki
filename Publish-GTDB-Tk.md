@@ -7,7 +7,10 @@ Do not forget to:
 Pypi
 * python setup.py sdist
 * twine upload dist/gtdtk-version
-* test with `pip install gtdbtk-version.tar.gz` in a new environment
+
+Testing pypi package:
+1. Clone a conda environment (or build a new one) `conda create --name myclone --clone gtdbtk-dev`
+2. Install package with `pip install gtdbtk-version.tar.gz`.
 
 ### Prepare Package to publish
 Run     
