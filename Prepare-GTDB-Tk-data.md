@@ -47,7 +47,7 @@ Pplacer package are created by using the official tree and the official trimmed 
 * Copy the pplacer package in GTDB-Tk data folder
 
 # Prepare gtdb_radii file
-> cat website_data/sp_clusters_r89.tsv | awk {'printf ("%s\t%s\t%s\n", $2, $1, $5)'} > gtdb_radii.tsv
+> `cat sp_clusters.tsv | awk 'BEGIN {FS="\t"}; {printf ("%s\t%s\t%s\n", $2, $1, $6)}' > gtdb_radii.tsv`
 
 
 ## Misc commands
