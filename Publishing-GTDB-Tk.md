@@ -9,7 +9,6 @@ Note: The majority of processes are automated and are triggered when a release i
 Note: GTDB-Tk uses [semantic versioning](https://semver.org/) (i.e. `major.minor.patch`).
 
 * Update `__version__` in `gtdbtk/__init__.py`
-* Update `python -m pip install gtdbtk==1.4.0` in `Dockerfile`
 
 ### Step 2: Update documentation
 
