@@ -7,7 +7,9 @@
 * GTDB user genome IDs are replaced with a NCBI genome accession where available and a UBA ID otherwise.  
 > python GtdbTK/scripts/rename_UBAs/renameUBAs.py convert_fastani_genomes --input preprocessed/fastani/ --output postprocessed/    
 * Archive all genomes in the postprocessed/fastani folder:    
-> pgzip *.fna    
+> pgzip *.fna
+## Prepare genome_paths.tsv
+Copy the create_genome_paths.sh script from the scripts folder to the fastani folder ( above database/) and run it
 
 # Prepare untrimmed MSA
 GTDB-Tk also need to untrimmed version of each MSA:
