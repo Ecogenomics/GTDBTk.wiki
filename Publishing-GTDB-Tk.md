@@ -34,6 +34,10 @@ Note: This will trigger CI to do the following:
 * [GitHub Actions](https://github.com/Ecogenomics/GTDBTk/actions?query=workflow%3A%22Upload+Python+Package%22) - will build the PyPI package and upload it.
 * [Bioconda](https://github.com/bioconda/bioconda-recipes/pulls?q=gtdbtk) - will automatically open a new PR which will need to be approved and merged.
 
+### Step 5: Update github.io
+Add an announcement for the new release in Announcements.html (gh_page branch of GTDB-Tk).
+
+
 
 # Publishing GTDB-Tk reference data
 
