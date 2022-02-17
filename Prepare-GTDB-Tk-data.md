@@ -1,3 +1,5 @@
+
+
 # Prepare FastANI database
 * Get all genomes used to generate Archaeal and Bacterial tree:    
 > cat raw/gtdb_bac_taxonomy.tsv |awk '{print $1}' > raw_genomes.lst    
@@ -26,10 +28,14 @@ GTDB-Tk also need to untrimmed version of each MSA:
 * Edit version variable
 
 # Create pplacer Package:
-Pplacer package are created by using the official tree and the official trimmed msa.
+Pplacer package are created by using the official tree and the official trimmed msa.    
+<br>
+<i>Optional: remove dummy node using gtdb_validation_tk.</i>   
+`gtdb_validation_tk remove_dummy gtdb_<release>_ar_curated.tree gtdb_<release>_ar_no_dummy.tree`
+
 * First step is to strip the taxonomy from the decorated tree:   
 > genometreetk strip bac120_r89.tree bac120_r89_strippped.tree     
-> genometreetk strip ar122_r89.tree ar122_r89_strippped.tree    
+> genometreetk strip gtdb_<release>_ar_no_dummy.tree ar122_r89_strippped.tree    
 * Use Fasttree to generate a fitting log
 > FastTreeMP -wag -nome -mllen -intree bac120_r89_strippped.tree -log fitting_stats.log < bac120_msa_r89.faa > bac120_r89_fitted.tree    
 > FastTreeMP -wag -nome -mllen -intree ar122_r89_strippped.tree -log fitting_stats.log < ar122_msa_r89.faa > ar122_r89_fitted.tree    
