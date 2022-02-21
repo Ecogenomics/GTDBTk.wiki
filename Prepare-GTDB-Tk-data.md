@@ -34,23 +34,30 @@ Pplacer package are created by using the official tree and the official trimmed 
 `gtdb_validation_tk remove_dummy gtdb_<release>_ar_curated.tree gtdb_<release>_ar_no_dummy.tree`
 
 * First step is to strip the taxonomy from the decorated tree:   
-> genometreetk strip bac120_r89.tree bac120_r89_strippped.tree     
-> genometreetk strip gtdb_<release>_ar_no_dummy.tree ar122_r89_strippped.tree    
+
+`genometreetk strip gtdb_<release>_bac_no_dummy.tree bac_<release>_stripped.tree`   
+`genometreetk strip gtdb_<release>_ar_no_dummy.tree bac_<release>_stripped.tree`
+
 * Use Fasttree to generate a fitting log
-> FastTreeMP -wag -nome -mllen -intree bac120_r89_strippped.tree -log fitting_stats.log < bac120_msa_r89.faa > bac120_r89_fitted.tree    
-> FastTreeMP -wag -nome -mllen -intree ar122_r89_strippped.tree -log fitting_stats.log < ar122_msa_r89.faa > ar122_r89_fitted.tree    
+`FastTreeMP -wag -nome -mllen -intree bac_<release>_strippped.tree -log fitting_stats.log < bac_msa_<release>.faa > bac_<release>_fitted.tree`    
+`FastTreeMP -wag -nome -mllen -intree ar_<release>_strippped.tree -log fitting_stats.log < ar_msa_<release>.faa > ar_<release>_fitted.tree`
+
 * Redecorate the tree
-> phylorank decorate bac120_r89_fitted.tree bac120_taxonomy_r89.tsv bac120_r89_pplacer.tree    
-> phylorank decorate ar122_r89_fitted.tree ar122_taxonomy_r89.tsv ar122_r89_pplacer.tree    
+`conda activate phylorank-0.1.11`
+`phylorank decorate bac_r<release>_fitted.tree bac_taxonomy_r<release>.tsv bac_r<release>_decorated.tree`
+`phylorank decorate ar_r<release>_fitted.tree ar_taxonomy_r<release>.tsv ar_r<release>_decorated.tree` 
+
 * Calculate the dictionary of RED value used for GtdbTk  
 > phylorank outliers bac120_r89_pplacer.tree bac120_taxonomy_r89.tsv bac120_outliers_children    
 > phylorank outliers bac120_r89_pplacer.tree bac120_taxonomy_r89.tsv ar122_outliers_children
+
 **{"phylum":0.305405949512,"class":0.459651489695,"order":0.63568945839,"family":0.777457279798,"genus":0.9300000}**
 * Unroot the tree
 > python GtdbTK/scripts/rename_UBAs/prepare_gtdbtk_package.py unroot_tree bac120_r89_pplacer.tree pplacer/bac120_r89_unroot.pplacer.tree    
 > python GtdbTK/scripts/rename_UBAs/prepare_gtdbtk_package.py unroot_tree ar122_r89_pplacer.tree pplacer/ar122_r89_unroot.pplacer.tree    
 * Remove spaces from unroot.pplacer.tree    
-* Generate pkg folder:    
+* Generate pkg folder:
+`conda activate taxtastic-0.9.0`   
 > taxit create -l gtdbtk.refpkg -P gtdbtk.refpkg --aln-fasta <msa_file> --tree-stats <fasttree_log_file> --tree-file <tree_file>
 * Copy the pplacer package in GTDB-Tk data folder
 
