@@ -1,4 +1,4 @@
-Hatchet is a tool used to split the GTDB-Tk redfrence tree into smaller substree to reduce the memory foot print of the tool.
+Hatchet is a tool used to split the GTDB-Tk reference tree into smaller sub-tree to reduce the memory footprint of the tool.
 
 **Hatchet is an internal tool and may break outside of ACE.**
 
@@ -14,7 +14,11 @@ Once the pruned tree is generated we need to recreate the red file with the rema
 `hatchet red --raw_tree ../release89/pplacer/gtdb_r89_bac120.refpkg/bac120_r89_unroot.pplacer.tree --pruned_tree gtdb_pruned.tree --red_file ../release89/mrca_red/gtdbtk_r89_bac120.tsv --output new_red_file.tsv`
 
 
-# Generate Lower rank reference subtrees
+# Use the Hatchet workflow
+`hatchet hatchet_wf -d bac -t gtdb_r207_bac120_decorated_fullids.tree 
+--msa /srv/projects/gtdbtk/test_for_ms/benchmark_time_r207/tk_package/pplacer/gtdb_r207_bac120.refpkg/gtdb_r207_bac120_concatenated_gtdb_headers.faa 
+--tax ../../taxonomy/bac120_taxonomy_r207_reps.tsv -o split/hatchet_wf_use_original_log 
+--red_file phylorank_outliers/gtdb_r207_bac120_decorated_fullids.node_rd.tsv --original_log gtdb_r207_bac120_fasttree.log`
 
 
 
