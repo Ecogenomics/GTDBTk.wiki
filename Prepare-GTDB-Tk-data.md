@@ -34,15 +34,15 @@ We are using the original trees ( before being imported in ARB) as the reference
 # 4 - Create pplacer Package:
 Pplacer package are created by using the official tree and the official trimmed msa.    
 <br>
-<i>Optional: remove dummy node using gtdb_validation_tk.</i>   
-`gtdb_validation_tk remove_dummy gtdb_<release>_ar_curated.tree gtdb_<release>_ar_no_dummy.tree`
-
-* First step is to strip the taxonomy from the decorated tree:
-`genometreetk strip gtdb_<release>_bac_no_dummy.tree bac_<release>_stripped.tree`   
-`genometreetk strip gtdb_<release>_ar_no_dummy.tree bac_<release>_stripped.tree`
+* <i>Optional: remove dummy node using gtdb_validation_tk.</i>
+> * `gtdb_validation_tk remove_dummy gtdb_<release>_ar_curated.tree gtdb_<release>_ar_no_dummy.tree`
+> * Strip the taxonomy from the decorated tree:
+> > * `conda activate genometreetk-0.1.8`
+> > * `genometreetk strip gtdb_<release>_bac_no_dummy.tree bac120_<release>_stripped.tree`   
+> > * `genometreetk strip gtdb_<release>_ar_no_dummy.tree ar53_<release>_stripped.tree`
 
 * Use Fasttree to generate a fitting log only for the archaeal tree:  
-`FastTreeMP -wag -nome -mllen -intree ar_<release>_strippped.tree -log fitting_stats.log < ar_msa_<release>.faa > ar_<release>_fitted.tree`  
+`FastTreeMP -wag -nome -mllen -intree ar53_<release>_stripped.tree -log fitting_stats.log < ar_msa_<release>.faa > ar_<release>_fitted.tree`  
 We are using the original FastTree log file for the bacterial tree 
 
 * Unroot the tree
