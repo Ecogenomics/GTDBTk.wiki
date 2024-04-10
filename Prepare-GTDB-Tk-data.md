@@ -54,10 +54,8 @@ We are using the original FastTree log file for the bacterial tree
 * Copy the pplacer package in GTDB-Tk data folder
 
 # 5 - Run Hatchet to split the tree
-`hatchet hatchet_wf -d bac -t gtdb_r207_bac120_decorated_fullids.tree 
---msa /srv/projects/gtdbtk/test_for_ms/benchmark_time_r207/tk_package/pplacer/gtdb_r207_bac120.refpkg/gtdb_r207_bac120_concatenated_gtdb_headers.faa 
---tax ../../taxonomy/bac120_taxonomy_r207_reps.tsv -o split/hatchet_wf_use_original_log 
---red_file phylorank_outliers/gtdb_r207_bac120_decorated_fullids.node_rd.tsv --original_log gtdb_r207_bac120_fasttree.log`
+`conda activate hatchet-0.0.2
+hatchet hatchet_wf -d bac -t ../phylorank/gtdb_r220_bac120.decorated.fullids.tree --msa bac120_msa_r220.faa --tax ../../taxonomy_files_reps/bac120_taxonomy_r220_reps.tsv -o split/ --red_file ../phylorank/phylorank_outliers_bac120/gtdb_r220_bac120.decorated.fullids.node_rd.tsv --original_log gtdb_r220_bac120_fasttree.log --metadata ../../metadata_files/bac120_metadata_r220.tsv`
 
 Copy the output directory to the GTDB-Tk package _high_level/gtdbtk_package_backbone.refpkg/_, _high_level/high_red_value.tsv_ ,
 _species_level/gtdbtk.package.\*.refpkg/_ , _species_level/red_value_\*.tsv_, _species_level/tree_mapping.tsv_
