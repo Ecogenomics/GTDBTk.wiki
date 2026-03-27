@@ -3,11 +3,13 @@
 > cat data_from_db/gtdb_bac_taxonomy.tsv |awk '{print $1}' > raw_genomes.lst    
 > cat data_from_db/gtdb_arc_taxonomy.tsv |awk '{print $1}' >> raw_genomes.lst
 * Pull the fna files of those genomes in a folder:    
-> gtdb genomes pull --batchfile raw_genomes.lst --genomic --output fastani/      
-* Archive all genomes in the postprocessed/fastani folder:    
-> pgzip *.fna 
+> gtdb genomes pull --batchfile raw_genomes.lst --genomic --output skani/      
 ## Prepare genome_paths.tsv
 Copy the `create_genome_paths.sh` script from the scripts folder to the fastani folder ( above database/) and run it
+## generate skani_db
+From R232, we will not provide the genome reps with GTDB-Tk as its becoming to large, we will generate a skani sketch database instead.
+using skani v0.3.1
+`python Tk-Interpreter/scripts/generate_skani_sketchdb.py -i data_for_gtdb_website/R232_website/create_gtdbtk_package/release232/skani/gtdb_genomes_reps_r232/ -o data_for_gtdb_website/R232_website/create_gtdbtk_package/release232/skani/sketches/ --cpus 90`
 
 # 2- Prepare untrimmed MSA
 GTDB-Tk also need to untrimmed version of each MSA:
